@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>C 刊物 · 通胀</title>
+<script src="assets/gsap.min.js"></script><script src="assets/sys.js"></script>
+<link rel="stylesheet" href="assets/sys.css">
+<style>
+#main{background:#2A2119}
+#cam{position:absolute;left:0;top:0;width:1400px;height:3600px;transform-origin:0 0}
+#paper{position:absolute;left:0;top:0;width:1240px;height:3600px;background:linear-gradient(90deg,#F6F0E4,#F2EBDD 80%,#E6DCC9)}
+#tex{position:absolute;left:0;top:0;width:1240px;height:3600px;background:url(assets/paper_warm.jpg);background-size:1400px 2400px;mix-blend-mode:multiply;opacity:.32}
+#gut{position:absolute;left:1200px;top:0;width:200px;height:3600px;background:linear-gradient(90deg,rgba(60,40,20,.28),rgba(60,40,20,.05) 30%,#ECE4D4 32%,#F0E9DB)}
+.ink{color:#1A1714}
+.mh{font:600 21px/1 CG;letter-spacing:7px;color:#3A332B;text-transform:uppercase}
+.mh b{font:500 21px/1 PH;letter-spacing:5px}
+.rule{position:absolute;height:2px;background:#1A1714}
+#hl{font:900 330px/1 NS;letter-spacing:-6px;color:#1A1714;text-shadow:0 0 1px rgba(26,23,20,.6)}
+#vt{writing-mode:vertical-rl;font:italic 500 34px/1 CG;letter-spacing:14px;color:#E0561A}
+#deck{font:700 58px/1.2 NS;color:#1A1714;letter-spacing:2px}
+#by{font:500 22px/1 PH;color:#6B6152;letter-spacing:4px}
+.body{font:500 27px/1.72 PH;color:#2B2620;text-align:justify;white-space:normal}
+.dc{float:left;font:900 128px/.86 NS;color:#E0561A;margin:8px 14px 0 0}
+#ph{position:absolute;left:150px;top:1290px;width:940px;height:460px;overflow:hidden;background:#3a332b;outline:16px solid #FBF7EE;box-shadow:0 0 0 17px rgba(60,40,20,.08),0 34px 50px -18px rgba(60,40,20,.55);transform:rotate(-1.2deg)}
+#ph video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.35) brightness(1.08)}
+#ph .pap{position:absolute;inset:0;background:#EFE6D3;mix-blend-mode:multiply}
+#ph .warm{position:absolute;inset:0;background:#3B2416;mix-blend-mode:lighten;opacity:.9}
+#ph .dots{position:absolute;inset:0;background:radial-gradient(circle,rgba(26,23,20,.55) 1.1px,transparent 1.7px) 0 0/6px 6px;mix-blend-mode:multiply;opacity:.55}
+.fc{font:500 20px/1.5 PH;color:#4E463B;letter-spacing:2px}
+#iso{position:absolute;left:628px;top:870px;width:470px;height:372px;background:linear-gradient(170deg,#FCF9F2,#F1E9DA);box-shadow:0 30px 44px -20px rgba(60,40,20,.5);transform:rotate(1.6deg)}
+#iso .h{position:absolute;left:30px;top:30px;font:700 30px/1 NS;color:#1A1714;letter-spacing:2px}
+#iso .h2{position:absolute;left:32px;top:72px;font:italic 600 19px/1 CG;letter-spacing:3px;color:#24507A}
+#iso .r{position:absolute;left:30px;width:410px;height:76px;border-top:1px solid rgba(26,23,20,.25)}
+#iso .r b{position:absolute;left:0;top:26px;font:700 24px/1 PH;color:#24507A}
+#iso .r i{position:absolute;right:0;top:28px;font:italic 600 24px/1 CG;color:#E0561A}
+#iso .r svg{position:absolute;left:92px;top:12px}
+#clip{position:absolute;left:700px;top:842px;width:40px;height:92px;border:5px solid #8A8F96;border-radius:20px;border-bottom-color:transparent;transform:rotate(-8deg);box-shadow:1px 3px 4px rgba(0,0,0,.25)}
+#pqbox{position:absolute;left:110px;top:2280px;width:1020px;height:520px;background:linear-gradient(170deg,#DCE5EE,#CFDBE7);box-shadow:0 30px 50px -26px rgba(30,50,80,.45)}
+.fc i{font:italic 600 22px CG;color:#E0561A;letter-spacing:3px;margin-right:12px}
+#chart{position:absolute;left:0;top:0;overflow:visible}
+.ax{font:500 19px MONO;fill:#5A5145}.cl{font:700 30px PH}
+#pq{font:700 68px/1.32 NS;color:#1A1714;white-space:normal;letter-spacing:2px}
+#qm{font:900 300px/1 CG;color:#E0561A}
+#light{position:absolute;left:-600px;top:-200px;width:2400px;height:2400px;transform:rotate(-24deg);
+ background:repeating-linear-gradient(90deg,rgba(70,45,20,0) 0,rgba(70,45,20,0) 150px,rgba(70,45,20,.10) 190px,rgba(70,45,20,.10) 280px,rgba(70,45,20,0) 320px);mix-blend-mode:multiply;z-index:30;filter:blur(18px)}
+#warmth{position:absolute;inset:0;background:radial-gradient(70% 50% at 70% 25%,rgba(255,214,160,.22),transparent 70%);mix-blend-mode:screen;z-index:31}
+.cap{color:#1C1813;text-shadow:0 0 3px rgba(246,240,228,.95),0 0 14px rgba(246,240,228,.95),0 0 30px rgba(246,240,228,.7)}.cap em{color:#E0570F}
+</style></head><body>
+<div id="main" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30">
+<div id="cam">
+ <div id="paper"></div><div id="tex"></div><div id="gut"></div>
+ <div class="ab mh" style="left:150px;top:262px"><b>理财科普</b> · DEMO WEALTH</div>
+ <div class="ab mh" style="left:850px;top:262px;width:240px;text-align:right">Nº 07</div>
+ <div class="rule" id="r1" style="left:150px;top:300px;width:940px"></div><div class="rule" style="left:150px;top:307px;width:940px;height:.8px"></div>
+ <div class="ab" id="hl" style="left:132px;top:330px">通胀</div>
+ <div class="ab" id="vt" style="left:1010px;top:340px">INFLATION</div>
+ <div class="ab" id="deck" style="left:150px;top:700px">为什么，钱越来越不值钱</div>
+ <div class="ab" id="by" style="left:152px;top:796px">文 · 示例财富理财科普 ｜ 第 07 期</div>
+ <div class="rule" style="left:150px;top:850px;width:940px;height:1px;opacity:.5"></div>
+ <div class="ab body" id="bd1" style="left:150px;top:884px;width:450px"><span class="dc">通</span>胀，就是物价在一段时间里持续上涨。物价涨了，手里同样的钱能买到的东西就少了。</div>
+ <div id="iso"><div class="h">100 元能买几杯咖啡</div><div class="h2">ISOTYPE · 示意，按每年 3.5% 估算</div>
+  <div class="r" style="top:108px"><b>今天</b><svg id="cups0" width="290" height="56"></svg><i>5</i></div>
+  <div class="r" style="top:184px"><b>10 年后</b><svg id="cups1" width="290" height="56"></svg><i>3.5</i></div>
+  <div class="r" style="top:260px"><b>20 年后</b><svg id="cups2" width="290" height="56"></svg><i>2.5</i></div></div><div id="clip"></div>
+ <div class="rule" style="left:150px;top:1250px;width:940px;height:1px;opacity:.5"></div>
+ <div id="ph"><video id="v1" class="clip" data-start="0" data-duration="15" data-track-index="1" src="assets/media/coffee.mp4" muted playsinline></video>
+  <div class="pap"></div><div class="warm"></div><div class="dots"></div></div>
+ <div class="ab fc" style="left:150px;top:1766px"><i>Fig. 1</i>一杯咖啡，每年都可能更贵一点</div>
+ <svg id="chart" width="1240" height="2900"></svg>
+ <div id="pqbox"></div><div class="ab" id="qm" style="left:126px;top:2300px;color:#24507A">“</div>
+ <div class="ab" id="pq" style="left:150px;top:2470px;width:900px">钱放着不动，<br>也在悄悄变少。</div>
+ <div class="rule" style="left:150px;top:2700px;width:300px;height:1px;opacity:.6"></div>
+ <div class="ab fc" style="left:150px;top:2720px">— 理财科普 · 通胀篇</div>
+ <div class="ab mh" style="left:560px;top:2800px">— 07 —</div>
+</div>
+<div id="light"></div><div id="warmth"></div>
+<div class="vig" style="background:radial-gradient(115% 72% at 50% 44%,rgba(0,0,0,0) 60%,rgba(40,25,10,.38))"></div>
+<div class="capband"></div><div id="caps"></div><div class="grain"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// 图表（印刷线图）：物价↑ 墨色，100 元能买到的↓ 橙色
+const X0=190,X1=1050,Y0=2180,Y1=1880;
+let c=`<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="#1A1714" stroke-width="2"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1-20}" stroke="#1A1714" stroke-width="1.2"/>`;
+for(let i=0;i<=4;i++){const x=X0+(X1-X0)*i/4;c+=`<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y0+10}" stroke="#1A1714" stroke-width="1.5"/><text x="${x}" y="${Y0+40}" class="ax" text-anchor="middle">${i*5}</text>`;}
+for(let i=1;i<=3;i++){const y=Y0-(Y0-Y1)*i/3;c+=`<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" stroke="#1A1714" stroke-width=".8" stroke-dasharray="2 6" opacity=".6"/>`;}
+const f=t=>Math.pow(1.035,t*20);let up='',dn='';
+for(let i=0;i<=40;i++){const t=i/40,x=X0+(X1-X0)*t,vu=f(t),vd=1/vu;up+=(i?'L':'M')+x.toFixed(1)+' '+(Y0-(vu-1)/(f(1)-1)*(Y0-Y1)*.92-30).toFixed(1)+' ';dn+=(i?'L':'M')+x.toFixed(1)+' '+(Y0-30-(vd-1/f(1))/(1-1/f(1))*(Y0-Y1)*.6).toFixed(1)+' ';}
+c+=`<defs><pattern id="hd" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.6" fill="#24507A" opacity=".55"/></pattern></defs><path id="pua" d="${up} L${X1} ${Y0} L${X0} ${Y0} Z" fill="url(#hd)" opacity="0"/>
+<path id="pu" d="${up}" fill="none" stroke="#24507A" stroke-width="5" stroke-linecap="round"/><path id="pd" d="${dn}" fill="none" stroke="#E0561A" stroke-width="5" stroke-linecap="round"/>`;
+c+=`<g id="cl"><text x="${X1-10}" y="${Y1+6}" class="cl" text-anchor="end" fill="#24507A">物价</text><text x="${X1-10}" y="${Y0-82}" class="cl" text-anchor="end" fill="#E0561A">100 元的购买力</text>
+<text x="${X1}" y="${Y0+78}" class="ax" text-anchor="end">年 · 示意，按每年 3.5% 估算</text></g>`;
+document.getElementById('chart').innerHTML=c;
+const cup=(x,k)=>`<g transform="translate(${x},4)"><clipPath id="cc${x}${k}"><rect x="0" y="0" width="${40*k}" height="52"/></clipPath>
+<g clip-path="url(#cc${x}${k})"><path d="M3 14 h32 l-4 32 a4 4 0 0 1 -4 4 h-16 a4 4 0 0 1 -4 -4 z" fill="#E0561A"/><path d="M35 20 a7 7 0 0 1 0 14" fill="none" stroke="#E0561A" stroke-width="4"/>
+<path d="M12 9 q-3 -5 0 -9 M20 9 q-3 -5 0 -9 M28 9 q-3 -5 0 -9" fill="none" stroke="#24507A" stroke-width="2"/></g>
+<path d="M3 14 h32 l-4 32 a4 4 0 0 1 -4 4 h-16 a4 4 0 0 1 -4 -4 z" fill="none" stroke="#1A1714" stroke-width="1.4" opacity=".35"/></g>`;
+[[5],[3.5],[2.5]].forEach(([n],r)=>{let g='';for(let i=0;i<5;i++){g+=cup(i*56,Math.max(0,Math.min(1,n-i)));}document.getElementById('cups'+r).innerHTML=g;});
+// 镜头：把纸面 (px,py) 放到屏幕 (540,785)
+const cam=(px,py,s,r=0)=>({x:540-s*px,y:785-s*py,scale:s,rotation:r});
+tl.fromTo('#cam',cam(620,760,1.06,-1.2),{...cam(620,740,1.0,-0.6),duration:4.9,ease:'none'},0);
+tl.to('#cam',{...cam(620,1770,1.0,0.4),duration:1.5,ease:'power3.inOut'},4.7);
+tl.to('#cam',{...cam(620,1790,1.03,0.6),duration:3.6,ease:'none'},6.2);
+tl.to('#cam',{...cam(600,2560,1.04,-0.4),duration:1.5,ease:'power3.inOut'},9.8);
+tl.to('#cam',{...cam(600,2540,1.08,-0.6),duration:3.7,ease:'none'},11.3);
+
+// 第一拍：刊头、大字压印、导语
+tl.fromTo('#r1',{scaleX:0,transformOrigin:'0 0'},{scaleX:1,duration:.8,ease:'power3.inOut'},.15);
+tl.fromTo('#hl',{opacity:0,scale:1.08,filter:'blur(14px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:1.0,ease:'power3.out'},.35);
+tl.fromTo('#vt',{opacity:0,y:-40},{opacity:1,y:0,duration:.9,ease:'power3.out'},.9);
+charsIn(tl,document.getElementById('deck'),1.2,{stagger:.045,y:24,blur:8});
+tl.fromTo('#by',{opacity:0},{opacity:1,duration:.6},1.9);
+tl.fromTo('#bd1',{opacity:0,y:16},{opacity:1,y:0,duration:.8,ease:'power2.out'},2.3);
+tl.fromTo('#iso',{opacity:0,y:40,rotation:5},{opacity:1,y:0,rotation:1.6,duration:.9,ease:'power3.out'},2.6);tl.fromTo('#clip',{opacity:0,y:-20},{opacity:1,y:0,duration:.5},3.2);
+document.querySelectorAll('#iso svg').forEach((e,i)=>tl.fromTo(e.querySelectorAll(':scope > g'),{opacity:0,y:10},{opacity:1,y:0,duration:.35,stagger:.06},3.0+i*.45));
+// 第二拍：半调照片、线图描出
+tl.fromTo('#ph',{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0% 0)',duration:1.0,ease:'power3.inOut'},4.9);
+['#pu','#pd'].forEach((s,i)=>{prep(document.querySelector(s));tl.to(s,{strokeDashoffset:0,duration:1.8,ease:'power2.inOut'},6.4+i*.5);});
+tl.fromTo('#cl',{opacity:0},{opacity:1,duration:.6},7.9);tl.fromTo('#pua',{opacity:0},{opacity:1,duration:.9},7.6);
+// 第三拍：引语
+tl.fromTo('#pqbox',{opacity:0,scaleX:.94},{opacity:1,scaleX:1,duration:.8,ease:'power3.out'},10.1);tl.fromTo('#qm',{opacity:0,y:30},{opacity:1,y:0,duration:.8,ease:'power3.out'},10.3);
+tl.fromTo('#pq',{opacity:0,y:30,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:1.0,ease:'power3.out'},10.6);
+captions(tl,[[.7,4.7,'同样一百块，能买到的东西<em>变少了</em>'],[5.0,9.9,'物价往上走，钱的<em>购买力</em>就往下走'],[10.3,14.85,'所以钱的增长，至少要<em>跟上物价</em>']]);
+tl.to({},{duration:15},0);
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+</script></body></html>

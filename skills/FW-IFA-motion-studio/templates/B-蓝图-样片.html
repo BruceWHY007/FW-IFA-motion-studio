@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>B 蓝图 · 香港储蓄分红险</title>
+<script src="assets/gsap.min.js"></script><script src="assets/sys.js"></script>
+<link rel="stylesheet" href="assets/sys.css">
+<style>
+#main{background:#0B3157}
+#cam{position:absolute;left:0;top:0;width:1240px;height:3000px;transform-origin:0 0}
+#paper{position:absolute;inset:0;background:radial-gradient(70% 40% at 45% 30%,#20649A,#164E7E 55%,#0E3A63 100%)}
+#tex{position:absolute;inset:0;background:url(assets/paper_cyan.jpg);background-size:1240px 3000px;mix-blend-mode:overlay;opacity:.55}
+#grid{position:absolute;inset:0;background:
+ linear-gradient(rgba(225,240,255,.16) 1.5px,transparent 1.5px) 0 0/200px 200px,linear-gradient(90deg,rgba(225,240,255,.16) 1.5px,transparent 1.5px) 0 0/200px 200px,
+ linear-gradient(rgba(225,240,255,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(225,240,255,.06) 1px,transparent 1px) 0 0/40px 40px}
+#fold{position:absolute;left:0;top:1500px;width:1240px;height:3px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.12))}
+#frame{position:absolute;left:110px;top:110px;width:1020px;height:2780px;border:2.5px solid rgba(232,244,255,.62)}
+#frame2{position:absolute;left:122px;top:122px;width:996px;height:2756px;border:1px solid rgba(232,244,255,.3)}
+.k{font:600 22px/1 CG;letter-spacing:9px;color:rgba(222,238,255,.78);text-transform:uppercase}
+.k b{font:500 22px/1 PH;letter-spacing:6px}
+.t{font:900 100px/1.12 NS;letter-spacing:6px;color:#F2F8FF}
+.e{font:italic 500 32px/1 CG;letter-spacing:6px;color:rgba(222,238,255,.78)}
+#print{position:absolute;left:210px;top:712px;width:820px;height:500px;background:linear-gradient(170deg,#F7F0E2,#EADFC9);padding:18px 18px 62px;box-shadow:0 30px 60px rgba(3,20,40,.55)}
+#print .win{position:relative;width:100%;height:100%;overflow:hidden;background:#164E7E}
+#print video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:grayscale(1) contrast(1.25) brightness(1.05)}
+#print .blue{position:absolute;inset:0;background:#1A5A92;mix-blend-mode:multiply}
+#print .lift{position:absolute;inset:0;background:#0E3A63;mix-blend-mode:screen;opacity:.35}
+#print .dev{position:absolute;inset:0;background:#DCEBFA}
+#print .lb{position:absolute;left:22px;bottom:20px;font:500 20px/1 MONO;letter-spacing:3px;color:#8A5A22}
+#print .lb2{position:absolute;right:22px;bottom:20px;font:500 20px/1 PH;letter-spacing:3px;color:#1A4C78}
+.tape{position:absolute;width:130px;height:38px;background:rgba(242,200,120,.62);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#dw,#lg{position:absolute;left:0;top:0;overflow:visible}
+.lab{font:700 38px/1 PH;fill:#F2F8FF}.labe{font:500 19px/1 MONO;letter-spacing:3px;fill:rgba(222,238,255,.72)}
+.num{font:italic 600 34px/1 CG}
+#tb{position:absolute;left:700px;top:2790px;width:420px;height:96px;border:2px solid rgba(232,244,255,.62);font:500 17px/1 MONO;color:rgba(232,244,255,.8)}
+#tb div{position:absolute;padding:9px 12px;border-color:rgba(232,244,255,.4)}
+#sheen{display:none;position:absolute;left:-400px;top:0;width:1400px;height:1920px;background:radial-gradient(40% 35% at 50% 40%,rgba(200,230,255,.13),transparent 70%);mix-blend-mode:screen;z-index:30}
+</style></head><body>
+<div id="main" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30">
+<div id="cam">
+ <div id="paper"></div><div id="tex"></div><div id="grid"></div><div id="fold"></div><div id="frame"></div><div id="frame2"></div>
+ <div class="ab k" id="kk" style="left:200px;top:330px"><b>理财科普</b> · HONG KONG · INSURANCE</div>
+ <div class="ab t" id="t1" style="left:192px;top:374px">香港储蓄分红险</div>
+ <div class="ab t" id="t2" style="left:192px;top:490px">是怎么运作的</div>
+ <div class="ab e" id="te" style="left:198px;top:630px">P A R T I C I P A T I N G &nbsp; P O L I C Y</div>
+ <div id="print"><div class="win">
+   <video id="v1" class="clip" data-start="0" data-duration="15" data-track-index="1" src="assets/media/hk_ifc.mp4" muted playsinline></video>
+   <div class="blue"></div><div class="lift"></div><div class="dev" id="dev"></div></div>
+   <div class="lb">FIG. A · CYANOTYPE</div><div class="lb2">香港 · 维多利亚港</div>
+   <div class="tape" style="left:-36px;top:-12px;transform:rotate(-38deg)"></div><div class="tape" style="right:-36px;top:-12px;transform:rotate(36deg)"></div></div>
+
+ <div id="zones"></div>
+ <svg id="tools" style="position:absolute;left:0;top:0;overflow:visible" width="1240" height="3000"></svg>
+ <div class="ab" id="notes" style="left:150px;top:2050px;font:500 18px/1.75 MONO;color:rgba(222,238,255,.7);white-space:pre">NOTES ·
+ 1. 实线部分：保证，写进合同
+ 2. 虚线部分：非保证，视投资表现
+ 3. 本图为示意，不代表具体产品</div>
+ <svg id="dw" width="1240" height="3000"></svg>
+ <svg id="lg" width="1240" height="3000"></svg>
+ <div id="tb"><div style="left:0;top:0;width:150px;height:48px;border-right:1px solid;border-bottom:1px solid">DWG-07</div>
+  <div style="left:150px;top:0;width:266px;height:48px;border-bottom:1px solid;font-family:PH;font-size:19px">储蓄分红险 · 运作示意</div>
+  <div style="left:0;top:48px;width:150px;height:46px;border-right:1px solid">SCALE 示意</div>
+  <div style="left:150px;top:48px;width:266px;height:46px;font-family:PH;font-size:19px">示例财富 · 理财科普</div></div>
+</div>
+<div id="sheen"></div>
+<div class="vig"></div><div class="capband"></div><div id="caps"></div><div class="grain"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+{let z='';const st='position:absolute;font:500 17px/1 MONO;color:rgba(232,244,255,.6)';
+ 'ABCDEFG'.split('').forEach((c,i)=>{const y=260+i*400;z+=`<div style="${st};left:80px;top:${y}px">${c}</div><div style="${st};left:1144px;top:${y}px">${c}</div><div style="position:absolute;left:110px;top:${y+190}px;width:12px;height:1.5px;background:rgba(232,244,255,.5)"></div><div style="position:absolute;left:1118px;top:${y+190}px;width:12px;height:1.5px;background:rgba(232,244,255,.5)"></div>`;});
+ [1,2,3,4,5].forEach((n,i)=>{const x=210+i*205;z+=`<div style="${st};left:${x}px;top:80px">${n}</div><div style="${st};left:${x}px;top:2902px">${n}</div>`;});
+ document.getElementById('zones').innerHTML=z;}
+// —— 等轴测分层板：保证（实线、剖面线）＋非保证（虚线、橙色）
+const C30=Math.cos(Math.PI/6),S30=.5,O=[620,1640];
+const P=(x,y,z)=>[O[0]+(x-y)*C30,O[1]+(x+y)*S30-z];
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+function slab(W,D,z0,h){const t=[P(0,0,z0+h),P(W,0,z0+h),P(W,D,z0+h),P(0,D,z0+h)],b=[P(W,0,z0),P(W,D,z0),P(0,D,z0)];
+ return {top:t,right:[t[1],t[2],b[1],b[0]],left:[t[3],t[2],b[1],b[2]]};}
+const Wd=520,Dd=520;
+let s=`<defs><pattern id="hat" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#E8F4FF" stroke-width="1.6" opacity=".55"/></pattern>
+<pattern id="hato" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#FF7A2F" stroke-width="2" opacity=".55"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#E8F4FF"/></marker></defs>`;
+// 中心线（点划线）
+const cA=P(Wd/2,Dd/2,-40),cB=P(Wd/2,Dd/2,420);
+s+=`<line class="dr" x1="${cA[0]}" y1="${cA[1]}" x2="${cB[0]}" y2="${cB[1]}" stroke="#E8F4FF" stroke-width="1.4" stroke-dasharray="26 8 4 8" opacity=".55"/>`;
+const g1=slab(Wd,Dd,0,110);
+s+=`<g id="s1"><polygon class="fl" points="${pts(g1.top)}" fill="rgba(236,246,255,.30)"/><polygon class="fl" points="${pts(g1.left)}" fill="rgba(160,200,236,.34)"/><polygon class="fl" points="${pts(g1.right)}" fill="rgba(70,130,190,.45)"/>
+<polygon class="fl" points="${pts(g1.right)}" fill="url(#hat)"/><polygon class="fl" points="${pts(g1.left)}" fill="url(#hat)" opacity=".7"/>
+<polygon class="fl" points="${pts(g1.top)}" fill="rgba(232,244,255,.07)"/>
+${['top','right','left'].map(k=>`<polygon class="dr" points="${pts(g1[k])}" fill="none" stroke="#F2F8FF" stroke-width="3.2" stroke-linejoin="round"/>`).join('')}</g>`;
+const g2=slab(Wd,Dd,0,80);
+s+=`<g id="s2"><polygon class="fl2" points="${pts(g2.top)}" fill="rgba(255,196,120,.42)"/><polygon class="fl2" points="${pts(g2.left)}" fill="rgba(255,150,70,.36)"/><polygon class="fl2" points="${pts(g2.right)}" fill="rgba(214,96,30,.48)"/>
+<polygon class="fl2" points="${pts(g2.right)}" fill="url(#hato)"/>
+${['top','right','left'].map(k=>`<polygon class="dr2" points="${pts(g2[k])}" fill="none" stroke="#FF8A45" stroke-width="3" stroke-dasharray="16 10" stroke-linejoin="round"/>`).join('')}</g>`;
+// 尺寸线：分解间距
+const d0=P(Wd+40,0,110),d1=P(Wd+40,0,270);
+s+=`<g id="dim" opacity="0"><line x1="${d0[0]}" y1="${d0[1]}" x2="${d1[0]}" y2="${d1[1]}" stroke="#E8F4FF" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="${d0[0]-14}" y="${(d0[1]+d1[1])/2+6}" class="labe" text-anchor="end">EXPLODED</text></g>`;
+// 标注①②
+const a1=P(Wd*.55,Dd,40),a2=P(0,Dd*.45,300);
+s+=`<g id="c1" opacity="0"><path class="ld" d="M${a1[0]} ${a1[1]} L${a1[0]+90} ${a1[1]+110} H 1050" stroke="#E8F4FF" stroke-width="1.6" fill="none"/>
+<circle cx="${a1[0]}" cy="${a1[1]}" r="6" fill="#E8F4FF"/><text x="1050" y="${a1[1]+96}" class="lab" text-anchor="end"><tspan class="num" fill="#E8F4FF">① </tspan>保证现金价值</text>
+<text x="1050" y="${a1[1]+150}" class="labe" text-anchor="end">GUARANTEED · 写进合同</text></g>`;
+s+=`<g id="c2" opacity="0"><path class="ld" d="M${a2[0]} ${a2[1]} L${a2[0]-60} ${a2[1]-90} H 190" stroke="#FF8A45" stroke-width="1.6" fill="none"/>
+<circle cx="${a2[0]}" cy="${a2[1]}" r="6" fill="#FF8A45"/><text x="190" y="${a2[1]-110}" class="lab"><tspan class="num" fill="#FF8A45">② </tspan>非保证红利</text>
+<text x="190" y="${a2[1]-166}" class="labe" fill="#FFB27A">NON-GUARANTEED · 看投资表现</text></g>`;
+document.getElementById('dw').innerHTML=s;
+// —— 图例＋分红实现率示意
+const LX=200,LY=2290;
+let L=`<g id="leg"><rect x="${LX}" y="${LY}" width="840" height="120" fill="rgba(10,40,70,.35)" stroke="#E8F4FF" stroke-width="1.6"/>
+<line class="dr3" x1="${LX+40}" y1="${LY+60}" x2="${LX+150}" y2="${LY+60}" stroke="#F2F8FF" stroke-width="4"/><text x="${LX+172}" y="${LY+73}" class="lab" style="font-size:36px">实线 · 保证</text>
+<line class="dr3" x1="${LX+450}" y1="${LY+60}" x2="${LX+560}" y2="${LY+60}" stroke="#FF8A45" stroke-width="4" stroke-dasharray="16 10"/><text x="${LX+582}" y="${LY+73}" class="lab" style="font-size:36px;fill:#FFB27A">虚线 · 非保证</text></g>`;
+const BY=2760,bw=170;
+const side=(x,y0,y1,c)=>`<polygon points="${x+bw},${y0} ${x+bw+34},${y0-20} ${x+bw+34},${y1-20} ${x+bw},${y1}" fill="${c}"/>`;
+const topf=(x,y,c)=>`<polygon points="${x},${y} ${x+34},${y-20} ${x+bw+34},${y-20} ${x+bw},${y}" fill="${c}"/>`;
+const bar=(x,id,h2,lab,orange)=>`<g id="${id}">${side(x,BY-160,BY,'rgba(70,130,190,.55)')}${side(x,BY-160-h2,BY-160,orange?'rgba(214,96,30,.55)':'rgba(120,170,215,.35)')}${topf(x,BY-160-h2,orange?'rgba(255,196,120,.6)':'rgba(236,246,255,.35)')}
+<rect x="${x}" y="${BY-160}" width="${bw}" height="160" fill="rgba(160,200,236,.30)"/><rect x="${x}" y="${BY-160-h2}" width="${bw}" height="${h2}" fill="${orange?'rgba(255,150,70,.30)':'rgba(236,246,255,.10)'}"/>
+<rect x="${x}" y="${BY-160}" width="${bw}" height="160" fill="url(#hat)" stroke="#F2F8FF" stroke-width="3"/>
+<rect class="gr" x="${x}" y="${BY-160-h2}" width="${bw}" height="${h2}" fill="${orange?'url(#hato)':'rgba(232,244,255,.05)'}" stroke="${orange?'#FF8A45':'#F2F8FF'}" stroke-width="3" stroke-dasharray="16 10"/>
+<text x="${x+bw/2}" y="${BY+44}" class="lab" text-anchor="middle" style="font-size:30px">${lab}</text></g>`;
+L+=bar(250,'b1',150,'计划书预期',false)+bar(480,'b2',120,'实际派发',true);
+L+=`<g id="ratio" opacity="0"><line x1="${250+bw}" y1="${BY-310}" x2="740" y2="${BY-310}" stroke="#E8F4FF" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="${480+bw}" y1="${BY-280}" x2="740" y2="${BY-280}" stroke="#FF8A45" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="730" y1="${BY-310}" x2="730" y2="${BY-280}" stroke="#E8F4FF" stroke-width="2"/>
+<text x="756" y="${BY-262}" class="lab" style="font-size:34px">分红实现率</text><text x="756" y="${BY-222}" class="labe">＝ 实际派发 ÷ 预期</text><text x="756" y="${BY-192}" class="labe">· 示意 ·</text></g>`;
+document.getElementById('lg').innerHTML=s.slice(0,s.indexOf('</defs>')+7)+L;
+// —— 绘图工具
+{let t='<g id="ruler" opacity="0">';for(let i=0;i<8;i++){t+=`<rect x="${210+i*60}" y="1262" width="60" height="14" fill="${i%2?'rgba(242,248,255,.08)':'rgba(242,248,255,.75)'}" stroke="rgba(242,248,255,.75)" stroke-width="1.2"/>`;}
+ t+=`<text x="210" y="1304" class="labe">0</text><text x="450" y="1304" class="labe">2</text><text x="690" y="1304" class="labe">4 · 年 · 示意</text></g>`;
+ const cx=930,cy=1460,R=150;let pr=`<g id="prot" opacity="0"><path d="M${cx-R} ${cy} A ${R} ${R} 0 0 1 ${cx+R} ${cy} Z" fill="rgba(242,200,120,.16)" stroke="rgba(242,214,160,.85)" stroke-width="2"/>
+<path d="M${cx-R+38} ${cy} A ${R-38} ${R-38} 0 0 1 ${cx+R-38} ${cy}" fill="none" stroke="rgba(242,214,160,.6)" stroke-width="1.2"/>`;
+ for(let a=0;a<=180;a+=5){const r1=a%30?R-12:R-24,ra=Math.PI*a/180;pr+=`<line x1="${cx-R*Math.cos(ra)}" y1="${cy-R*Math.sin(ra)}" x2="${cx-r1*Math.cos(ra)}" y2="${cy-r1*Math.sin(ra)}" stroke="rgba(242,214,160,.85)" stroke-width="${a%30?1:1.8}"/>`;}
+ pr+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#F2C878"/></g>`;
+ const st=`<g transform="translate(990,2690) rotate(-12)"><g id="stamp" opacity="0"><circle r="70" fill="none" stroke="#FF7A2F" stroke-width="4"/><circle r="56" fill="none" stroke="#FF7A2F" stroke-width="1.5"/>
+<text y="10" text-anchor="middle" style="font:900 30px PH;fill:#FF7A2F">示意</text><text y="40" text-anchor="middle" style="font:500 13px MONO;letter-spacing:3px;fill:#FF7A2F">SPECIMEN</text></g></g>`;
+ document.getElementById('tools').innerHTML=t+pr+st;}
+tl.fromTo('#ruler',{opacity:0},{opacity:1,duration:.6},2.2);
+tl.fromTo('#prot',{opacity:0,rotation:-20,svgOrigin:'930 1460'},{opacity:1,rotation:0,duration:1.0,ease:'power3.out'},5.6);
+tl.fromTo('#stamp',{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.3,ease:'power4.in'},12.6);
+// —— 镜头（整张图纸当场景）：screen = s·sheet + (x,y)
+const cam=(px,py,sc)=>({x:540-sc*px,y:960-sc*py,scale:sc});
+tl.fromTo('#cam',cam(620,930,1.0),{...cam(620,900,1.05),duration:4.9,ease:'none'},0);
+tl.to('#cam',{...cam(620,1840,1.0),duration:1.5,ease:'power3.inOut'},4.7);
+tl.to('#cam',{...cam(625,1900,1.03),duration:3.6,ease:'none'},6.2);
+tl.to('#cam',{...cam(640,2520,.95),duration:1.5,ease:'power3.inOut'},9.8);
+tl.to('#cam',{...cam(640,2540,.98),duration:3.7,ease:'none'},11.3);
+
+// —— 第一拍：标题＋蓝晒照片显影
+tl.fromTo('#kk',{opacity:0,x:-30},{opacity:1,x:0,duration:.7,ease:'power3.out'},.2);
+charsIn(tl,document.getElementById('t1'),.35);charsIn(tl,document.getElementById('t2'),.75);
+tl.fromTo('#te',{opacity:0},{opacity:1,duration:.8},1.3);
+tl.fromTo('#print',{opacity:0,y:60,rotation:-6},{opacity:1,y:0,rotation:-2.5,duration:1.1,ease:'power3.out'},.9);
+tl.fromTo('#dev',{opacity:1},{opacity:0,duration:2.2,ease:'power1.inOut'},1.4);
+// —— 第二拍：描线、剖面、分解
+const drs=[...document.querySelectorAll('#s1 .dr, #dw > .dr')];drs.forEach((e,i)=>{const n=prep(e);tl.to(e,{strokeDashoffset:0,duration:.9,ease:'power2.inOut'},5.2+i*.12);});
+tl.fromTo('#s1 .fl',{opacity:0},{opacity:1,duration:.6,stagger:.08},6.1);
+tl.fromTo('#c1',{opacity:0,x:-24},{opacity:1,x:0,duration:.6,ease:'power3.out'},6.5);
+tl.fromTo('#s2',{opacity:0,y:-20},{opacity:1,y:-160,duration:1.2,ease:'power3.inOut'},7.6);
+tl.fromTo('#dim',{opacity:0},{opacity:1,duration:.5},8.5);
+tl.fromTo('#c2',{opacity:0,x:-24},{opacity:1,x:0,duration:.6,ease:'power3.out'},8.6);
+// —— 第三拍：图例、两根柱子、实现率
+tl.fromTo('#leg',{opacity:0,y:20},{opacity:1,y:0,duration:.6,ease:'power3.out'},10.6);
+document.querySelectorAll('#leg .dr3').forEach((e,i)=>{prep(e);tl.to(e,{strokeDashoffset:0,duration:.6},10.8+i*.3);});
+document.querySelectorAll('#leg .dr3')[1].style.strokeDasharray='16 10';
+tl.fromTo('#b1',{opacity:0,y:30},{opacity:1,y:0,duration:.6,ease:'power3.out'},11.4);
+tl.fromTo('#b2',{opacity:0,y:30},{opacity:1,y:0,duration:.6,ease:'power3.out'},11.7);
+tl.fromTo('#ratio',{opacity:0,x:-20},{opacity:1,x:0,duration:.6,ease:'power3.out'},12.4);
+tl.fromTo('#tb',{opacity:0},{opacity:1,duration:.6},12.0);
+tl.fromTo('#notes',{opacity:0,x:-16},{opacity:1,x:0,duration:.6,ease:'power3.out'},9.2);
+captions(tl,[[.6,4.6,'香港储蓄分红险，回报分成<em>两部分</em>'],[5.1,7.45,'一部分<em>保证</em>，白纸黑字写进合同'],[7.6,10.1,'另一部分是红利，<em>不保证</em>，看投资表现'],
+ [10.4,14.85,'派多少，可查每年公布的<em>分红实现率</em>']]);
+tl.to({},{duration:15},0);
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+</script></body></html>

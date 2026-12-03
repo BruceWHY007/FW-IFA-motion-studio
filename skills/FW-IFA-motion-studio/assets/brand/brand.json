@@ -1,0 +1,10 @@
+{
+ "_说明": "片头、落版、底部小字里的机构名和栏目名，换成你们自己的；logo 放同一文件夹（反白版用于深色底，墨稿用于浅色底，透明 PNG，宽约 1200px）。仓库里的 logo 是占位图。",
+ "org": "示例财富",
+ "org_en": "DEMO WEALTH",
+ "mark": "",
+ "series": "金融小课堂",
+ "series_en": "FINANCE CLASS",
+ "logo": "logo-white.png",
+ "logo_ink": "logo-ink.png"
+}

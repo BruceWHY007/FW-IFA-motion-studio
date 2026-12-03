@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>E 终端 · 港币联系汇率</title>
+<script src="assets/gsap.min.js"></script><script src="assets/sys.js"></script>
+<link rel="stylesheet" href="assets/sys.css">
+<style>
+#main{background:#020606}
+.plate{position:absolute;left:-40px;top:-40px;width:1160px;height:2000px;object-fit:cover}
+#v1{filter:saturate(.55) brightness(.62) contrast(1.05) blur(3px)}
+#v2{filter:saturate(.3) brightness(.5) blur(9px);opacity:0}
+#tint{position:absolute;inset:0;background:#0B3B36;mix-blend-mode:color;opacity:.7}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,6,.55),rgba(2,6,6,.2) 30%,rgba(2,6,6,.55) 62%,rgba(2,6,6,.92))}
+#glass{position:absolute;inset:0;background:radial-gradient(60% 40% at 80% 20%,rgba(255,181,71,.10),transparent 70%)}
+#pan{position:absolute;left:60px;top:730px;width:960px;height:640px;border-radius:18px;background:linear-gradient(160deg,rgba(22,64,60,.62),rgba(4,16,16,.72));border:1px solid rgba(63,224,176,.3);box-shadow:0 40px 80px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(200,255,240,.14);opacity:0}
+#pan i{position:absolute;left:24px;top:20px;font:500 16px/1 MONO;letter-spacing:3px;color:rgba(170,235,215,.6);font-style:normal}
+#pan b{position:absolute;right:24px;top:18px;width:10px;height:10px;border-radius:5px;background:#3FE0B0;box-shadow:0 0 10px #3FE0B0}
+#gg{position:absolute;left:0;top:0;overflow:visible}
+#grid{position:absolute;inset:0;background:linear-gradient(rgba(63,224,176,.10) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(63,224,176,.10) 1px,transparent 1px) 0 0/120px 120px,
+ linear-gradient(rgba(63,224,176,.04) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(63,224,176,.04) 1px,transparent 1px) 0 0/24px 24px;
+ -webkit-mask-image:radial-gradient(80% 60% at 50% 45%,#000 30%,transparent 100%);mask-image:radial-gradient(80% 60% at 50% 45%,#000 30%,transparent 100%)}
+#hud{position:absolute;inset:0;font:500 18px/1 MONO;color:rgba(170,235,215,.6);letter-spacing:2px}
+#hud i{position:absolute;width:28px;height:28px;border-color:rgba(63,224,176,.6);border-style:solid;border-width:0}
+.k{font:500 22px/1 MONO;letter-spacing:5px;color:rgba(170,235,215,.8)}
+.t{font:900 112px/1.1 NS;letter-spacing:6px;color:#EFFAF6}
+#big{font:600 250px/1 MONO;color:#BFFFEA;letter-spacing:-6px;text-shadow:0 0 30px rgba(63,224,176,.55),0 0 2px rgba(255,255,255,.6)}
+#big .col{display:inline-block;height:250px;overflow:hidden;vertical-align:top}
+#big .col span{display:block}
+.unit{font:500 34px/1.3 PH;color:rgba(230,250,244,.86)}
+#ch{position:absolute;left:0;top:0;overflow:visible}
+.ax{font:500 20px MONO;fill:rgba(170,235,215,.75)}.lb{font:700 30px PH;fill:#EFFAF6}.lbs{font:500 19px MONO;fill:rgba(170,235,215,.75);letter-spacing:2px}
+#rd{position:absolute;font:600 40px/1 MONO;color:#EFFAF6;padding:10px 16px;border:1px solid rgba(63,224,176,.6);background:rgba(2,10,10,.75)}
+#alert{position:absolute;font:500 24px/1.45 PH;color:#FFE6D6;padding:14px 18px;border:1.5px solid #FF7A2F;background:rgba(30,10,2,.78);white-space:nowrap}
+#alert b{font:600 20px MONO;color:#FF9A5E;letter-spacing:2px;display:block;margin-bottom:6px}
+#scan{display:none;position:absolute;left:0;width:1080px;height:2px;background:linear-gradient(90deg,transparent,rgba(120,255,215,.55),transparent)}
+</style></head><body>
+<div id="main" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30">
+<video id="v1" class="clip plate" data-start="0" data-duration="15" data-track-index="1" src="assets/media/hk_night.mp4" muted playsinline></video>
+<video id="v2" class="clip plate" data-start="0" data-duration="15" data-track-index="2" src="assets/media/numbers.mp4" muted playsinline></video>
+<div id="tint"></div><div id="shade"></div><div id="grid"></div><div id="glass"></div>
+<div id="hud"><i style="left:52px;top:240px;border-left-width:1.5px;border-top-width:1.5px"></i><i style="right:52px;top:240px;border-right-width:1.5px;border-top-width:1.5px"></i>
+ <i style="left:52px;top:1500px;border-left-width:1.5px;border-bottom-width:1.5px"></i><i style="right:52px;top:1500px;border-right-width:1.5px;border-bottom-width:1.5px"></i>
+ <div style="position:absolute;left:92px;top:1512px">HKD / USD · LERS · 示意</div><div id="tc" style="position:absolute;right:92px;top:1512px">T+00:00.0</div>
+ <div id="ruler"></div></div>
+<div id="scan"></div>
+<div id="stage" class="full">
+ <div class="ab k" id="kk" style="left:72px;top:330px">理财科普 · HKD 101</div>
+ <div class="ab t" id="tt" style="left:64px;top:372px">港币联系汇率</div>
+ <div class="ab k" id="te" style="left:74px;top:510px;color:rgba(170,235,215,.6)">LINKED EXCHANGE RATE SYSTEM · 1983</div>
+ <div class="ab" id="big" style="left:150px;top:700px"></div>
+ <div class="ab unit" id="un" style="left:160px;top:970px">港元 ＝ 1 美元 <span style="color:rgba(170,235,215,.7)">· 参考汇率</span></div>
+ <div id="pan"><i>HKD/USD · 区间监测 · 示意</i><b></b></div>
+ <svg id="gg" width="1080" height="1920"></svg>
+ <svg id="ch" width="1080" height="1920"></svg>
+ <div id="rd" class="ab" style="opacity:0">7.80</div>
+ <div id="alert" class="ab" style="opacity:0"><b>WEAK-SIDE · 7.85</b>触及弱方兑换保证<br>金管局买入港元</div>
+</div>
+<div class="vig"></div><div class="capband"></div><div id="caps"></div><div class="grain"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// 刻度尺（左边缘）
+{let z='';for(let i=0;i<=40;i++){const y=300+i*30,mj=i%5===0;z+=`<div style="position:absolute;left:0;top:${y}px;width:${mj?26:12}px;height:1px;background:rgba(63,224,176,${mj?.6:.3})"></div>`;if(mj)z+=`<div style="position:absolute;left:32px;top:${y-8}px;font-size:14px">${(i/5).toFixed(0)}</div>`;}document.getElementById('ruler').innerHTML=z;}
+// 大数字：滚轮停在 7.80
+const big=document.getElementById('big');const target=['7','.','8','0'];
+big.innerHTML=target.map((d,i)=>d==='.'?'<span class="col" style="width:.6em"><span>.</span></span>':`<span class="col" id="col${i}"><span>${[...Array(10).keys()].map(k=>(+d+1+k)%10).join('</span><span>')}</span></span>`).join('');
+target.forEach((d,i)=>{if(d==='.')return;tl.fromTo(`#col${i} > span`,{y:0},{y:-250*9,duration:1.3+i*.25,ease:'power3.out'},0.9);});
+// 区间图
+const X0=140,X1=980,YT=800,YB=1290,lo=7.70,hi=7.90,yv=v=>YB-(v-lo)/(hi-lo)*(YB-YT);
+let c=`<g id="axes"><line x1="${X0}" y1="${YB}" x2="${X1}" y2="${YB}" stroke="rgba(63,224,176,.6)" stroke-width="1.5"/>`;
+[7.70,7.75,7.80,7.85,7.90].forEach(v=>{c+=`<line x1="${X0-10}" y1="${yv(v)}" x2="${X1}" y2="${yv(v)}" stroke="rgba(63,224,176,${v==7.75||v==7.85?.0:.14})" stroke-width="1"/><text x="${X0-18}" y="${yv(v)+7}" class="ax" text-anchor="end">${v.toFixed(2)}</text>`;});
+for(let i=0;i<=12;i++){const x=X0+(X1-X0)*i/12;c+=`<line x1="${x}" y1="${YB}" x2="${x}" y2="${YB+(i%3?6:12)}" stroke="rgba(63,224,176,.6)" stroke-width="1"/>`;}
+c+=`<text x="${X1}" y="${YB+44}" class="ax" text-anchor="end">时间 · 示意</text></g>`;
+c+=`<defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB547" stop-opacity=".16"/><stop offset=".5" stop-color="#3FE0B0" stop-opacity=".06"/><stop offset="1" stop-color="#3FE0B0" stop-opacity=".16"/></linearGradient></defs><rect id="band" x="${X0}" y="${yv(7.85)}" width="${X1-X0}" height="${yv(7.75)-yv(7.85)}" fill="url(#bg2)"/>
+<line id="eh" x1="${X0}" y1="${yv(7.85)}" x2="${X1}" y2="${yv(7.85)}" stroke="#FFB547" stroke-width="2.4" stroke-dasharray="10 8"/><line id="el" x1="${X0}" y1="${yv(7.75)}" x2="${X1}" y2="${yv(7.75)}" stroke="#3FE0B0" stroke-width="2" stroke-dasharray="10 8"/>
+<g id="bl"><text x="${X0+12}" y="${yv(7.85)-16}" class="lb" style="fill:#FFC978">7.85 弱方兑换保证</text><text x="${X0+12}" y="${yv(7.75)+40}" class="lb">7.75 强方兑换保证</text></g>`;
+// 汇率线：区间里走，最后碰到 7.85
+const r=rng(21);let v=7.80,pts=[];for(let i=0;i<=120;i++){const t=i/120;v+=(r()-.5)*.012+(t>.7?.0016:0)+(7.80-v)*.04*(t<.7);v=Math.min(7.85,Math.max(7.755,v));if(i===120)v=7.85;pts.push([X0+(X1-X0)*t,yv(v),v]);}
+c+=`<path id="ln" d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#BFFFEA" stroke-width="3" style="filter:drop-shadow(0 0 6px rgba(63,224,176,.8))"/>
+<circle id="hd" r="9" opacity="0" fill="#EFFAF6" cx="${X0}" cy="${pts[0][1]}"/><circle id="hit" cx="${X1}" cy="${yv(7.85)}" r="16" fill="none" stroke="#FF7A2F" stroke-width="3" opacity="0"/><circle id="hit2" cx="${X1}" cy="${yv(7.85)}" r="9" fill="#FF7A2F" opacity="0"/>`;
+document.getElementById('ch').innerHTML=c;
+// 仪表：7.70–7.90 半圆表盘，区间段着色，指针停在 7.80
+{const cx=540,cy=1262,R=196,ang=v=>Math.PI*(1-(v-7.70)/.2),pt=(v,r)=>[cx+r*Math.cos(ang(v)),cy-r*Math.sin(ang(v))];
+ const arc=(a,b,r)=>{const p=pt(a,r),q=pt(b,r);return `M${p[0].toFixed(1)} ${p[1].toFixed(1)} A ${r} ${r} 0 0 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`;};
+ let g=`<g id="gauge" opacity="0"><path d="${arc(7.70,7.90,R)}" fill="none" stroke="rgba(63,224,176,.18)" stroke-width="18"/>
+ <path d="${arc(7.75,7.85,R)}" fill="none" stroke="#3FE0B0" stroke-width="18"/><path d="${arc(7.835,7.85,R)}" fill="none" stroke="#FFB547" stroke-width="18"/>`;
+ for(let i=0;i<=40;i++){const v=7.70+i*.005,mj=i%10===0,a=pt(v,R-16),b=pt(v,R-(mj?40:26));g+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="rgba(170,235,215,${mj?.8:.4})" stroke-width="${mj?2:1}"/>`;}
+ [[7.75,'7.75'],[7.85,'7.85']].forEach(([v,t])=>{const p=pt(v,R+34);g+=`<text x="${p[0].toFixed(1)}" y="${(p[1]+6).toFixed(1)}" class="ax" text-anchor="middle" style="fill:${v>7.8?'#FFC978':'rgba(170,235,215,.85)'}">${t}</text>`;});
+ g+=`<g id="ndl"><path d="M${cx-7} ${cy} L${cx} ${cy-R+30} L${cx+7} ${cy} Z" fill="#EFFAF6" style="filter:drop-shadow(0 0 6px rgba(63,224,176,.9))"/></g><circle cx="${cx}" cy="${cy}" r="14" fill="#0B2A27" stroke="#3FE0B0" stroke-width="3"/></g>`;
+ document.getElementById('gg').innerHTML=g;}
+tl.fromTo('#gauge',{opacity:0,y:20},{opacity:1,y:0,duration:.6},2.3);
+tl.fromTo('#ndl',{rotation:-90,svgOrigin:'540 1262'},{rotation:0,svgOrigin:'540 1262',duration:1.4,ease:'elastic.out(1,.6)'},2.5);
+tl.to('#gauge',{opacity:0,duration:.5},4.85);
+tl.fromTo('#pan',{opacity:0,scale:.97},{opacity:1,scale:1,duration:.7,ease:'power3.out'},5.5);
+// 时间码
+const tc=document.getElementById('tc');const o={t:0};tl.to(o,{t:15,duration:15,ease:'none',onUpdate:()=>{tc.textContent='T+00:'+o.t.toFixed(1).padStart(4,'0');}},0);
+
+// 背景：夜景 → 行情屏
+tl.fromTo('#v1',{scale:1.06},{scale:1.14,duration:15,ease:'none'},0);
+tl.to('#v2',{opacity:1,duration:1.2},5.0);tl.to('#v1',{opacity:0,duration:1.2},5.0);
+// 第一拍
+tl.fromTo('#kk',{opacity:0,x:-20},{opacity:1,x:0,duration:.6},.2);charsIn(tl,document.getElementById('tt'),.35);
+tl.fromTo('#te',{opacity:0},{opacity:1,duration:.6},1.0);
+tl.fromTo('#big',{opacity:0},{opacity:1,duration:.4},.85);tl.fromTo('#un',{opacity:0,y:12},{opacity:1,y:0,duration:.6},2.4);
+// 转场：大数字缩小飞到读数框位置，镜头下移
+tl.to('#stage',{y:-420,duration:1.4,ease:'power3.inOut'},4.8);
+tl.to(['#kk','#tt','#te','#un'],{opacity:0,duration:.6},4.9);
+tl.to('#big',{scale:.32,x:-118,y:180,transformOrigin:'0 0',opacity:0,duration:1.2,ease:'power3.inOut'},4.9);
+// 第二拍：区间
+tl.fromTo('#axes',{opacity:0},{opacity:1,duration:.6},5.6);
+tl.fromTo('#band',{scaleY:0,transformOrigin:'50% 50%'},{scaleY:1,duration:.8,ease:'power3.out'},6.0);
+tl.fromTo(['#eh','#el'],{opacity:0},{opacity:1,duration:.4,stagger:.15},6.3);
+tl.fromTo('#bl',{opacity:0,x:-14},{opacity:1,x:0,duration:.6},6.6);
+const ln=document.getElementById('ln');prep(ln);tl.to(ln,{strokeDashoffset:0,duration:6.0,ease:'none'},7.0);
+const L=ln.getTotalLength();const hd={p:0};
+tl.to(hd,{p:1,duration:6.0,ease:'none',onUpdate:()=>{const q=ln.getPointAtLength(hd.p*L);const h=document.getElementById('hd');h.setAttribute('cx',q.x);h.setAttribute('cy',q.y);
+ const rdv=7.70+(YB-q.y)/(YB-YT)*.2;const rd=document.getElementById('rd');rd.textContent=rdv.toFixed(3);rd.style.left=(Math.min(q.x,800)+24)+'px';rd.style.top=(q.y-90)+'px';}},7.0);
+tl.fromTo('#rd',{opacity:0},{opacity:1,duration:.3},7.1);tl.fromTo('#hd',{opacity:0},{opacity:1,duration:.3},7.0);
+// 第三拍：碰到 7.85
+tl.to('#rd',{opacity:0,duration:.25},12.9);
+tl.fromTo('#hit2',{opacity:0},{opacity:1,duration:.15},13.0);
+tl.fromTo('#hit',{opacity:1,attr:{r:12}},{opacity:0,attr:{r:60},duration:.9,ease:'power2.out',immediateRender:false},13.0);
+tl.fromTo('#alert',{opacity:0,y:16},{opacity:1,y:0,duration:.5,ease:'power3.out'},13.1);
+document.getElementById('alert').style.left='616px';document.getElementById('alert').style.top='786px';
+captions(tl,[[.7,4.7,'港币和美元挂钩，1 美元约换 <em>7.8 港元</em>'],[5.6,12.6,'汇率只在 <em>7.75 到 7.85</em> 之间波动'],[12.9,14.85,'碰到区间边上，<em>金管局</em>就会出手']]);
+tl.to({},{duration:15},0);
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+</script></body></html>

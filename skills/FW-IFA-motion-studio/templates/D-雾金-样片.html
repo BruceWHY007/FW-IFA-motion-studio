@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>D 雾金 · 财富传承</title>
+<script src="assets/gsap.min.js"></script><script src="assets/sys.js"></script>
+<link rel="stylesheet" href="assets/sys.css">
+<style>
+#main{background:#0A0705}
+#bg{position:absolute;inset:0;background:radial-gradient(80% 55% at 50% 42%,#21170F,#120C08 60%,#070504)}
+.haze{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen}
+#beam{position:absolute;left:-300px;top:-200px;width:1500px;height:2300px;background:linear-gradient(115deg,rgba(255,214,150,0) 30%,rgba(255,214,150,.10) 44%,rgba(255,226,180,.16) 50%,rgba(255,214,150,.08) 56%,rgba(255,214,150,0) 68%);mix-blend-mode:screen}
+#dust{position:absolute;inset:0}
+.mo{position:absolute;border-radius:50%;background:#FFE3B0}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px}
+.k{font:600 22px/1 CG;letter-spacing:9px;color:rgba(236,214,170,.8);text-transform:uppercase}
+.k b{font:500 22px/1 PH;letter-spacing:6px}
+.t{font:900 124px/1.1 NS;letter-spacing:14px;color:#F6EEDF;text-shadow:0 0 40px rgba(255,210,140,.22)}
+.e{font:italic 500 30px/1 CG;letter-spacing:12px;color:rgba(236,214,170,.8)}
+#arch{position:absolute;left:250px;top:620px;width:580px;height:600px}
+#arch .win{position:absolute;left:22px;top:22px;width:536px;height:556px;border-radius:268px 268px 4px 4px;overflow:hidden;background:#1a120b}
+#arch video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:sepia(.35) saturate(.8) contrast(1.08) brightness(.82)}
+#arch .tone{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,18,8,.1),rgba(30,18,8,.55));}
+#orn,#med{position:absolute;left:0;top:0;overflow:visible}
+#med g.mg{filter:drop-shadow(0 28px 30px rgba(0,0,0,.6))}
+#deco{position:absolute;left:0;top:0;overflow:visible}
+.ml{font:700 46px/1 NS;fill:#F6EEDF;letter-spacing:6px}.me{font:italic 500 20px/1 CG;letter-spacing:6px;fill:rgba(236,214,170,.78)}.ms{font:500 22px/1 PH;fill:rgba(246,238,223,.72);letter-spacing:2px}
+</style></head><body>
+<div id="main" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30">
+<div id="bg"></div>
+<div class="haze" id="h1" style="left:-200px;top:300px;width:900px;height:700px;background:rgba(190,120,50,.22)"></div>
+<div class="haze" id="h2" style="left:500px;top:900px;width:800px;height:800px;background:rgba(40,120,100,.20)"></div>
+<div id="beam"></div>
+<div id="stage">
+ <div class="ab k" id="kk" style="left:0;width:1080px;top:330px;text-align:center"><b>理财科普</b> · PRIVATE WEALTH</div>
+ <div class="ab t" id="tt" style="left:0;width:1080px;top:376px;text-align:center;padding-left:14px">财富传承</div>
+ <div class="ab e" id="te" style="left:0;width:1080px;top:526px;text-align:center">L E G A C Y</div>
+ <div id="arch"><div class="win"><video id="v1" class="clip" data-start="0" data-duration="15" data-track-index="1" src="assets/media/watch.mp4" muted playsinline></video><div class="tone"></div></div></div>
+ <svg id="orn" width="1080" height="1920"></svg>
+ <svg id="deco" width="1080" height="1920"></svg>
+ <svg id="med" width="1080" height="1920"></svg>
+</div>
+<div id="dust"></div>
+<div class="vig" style="background:radial-gradient(110% 70% at 50% 44%,rgba(0,0,0,0) 50%,rgba(0,0,0,.62))"></div>
+<div class="capband"></div><div id="caps"></div><div class="grain"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const GOLD=`<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1080" y2="600"><stop offset="0" stop-color="#9C7740"/><stop offset=".35" stop-color="#F3DDA6"/><stop offset=".55" stop-color="#B8893F"/><stop offset=".8" stop-color="#F6E7BF"/><stop offset="1" stop-color="#A07A42"/></linearGradient>
+<linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="-600" y1="0" x2="-200" y2="200"><stop offset="0" stop-color="#FFF6E0" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6E0" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6E0" stop-opacity="0"/></linearGradient>`;
+// —— 拱窗金线框＋扇形装饰（Art Deco）
+const AX=250,AY=620,AW=580,AH=600,R=AW/2;
+const archD=(i)=>{const x0=AX+i,x1=AX+AW-i,y0=AY+R,y1=AY+AH-i,r=R-i;return `M${x0} ${y1} V ${y0} A ${r} ${r} 0 0 1 ${x1} ${y0} V ${y1} Z`;};
+let o=`<defs>${GOLD}</defs><path class="dr" d="${archD(0)}" fill="none" stroke="url(#gold)" stroke-width="3"/><path class="dr" d="${archD(12)}" fill="none" stroke="url(#gold)" stroke-width="1.2"/>`;
+// 底座台阶线
+o+=`<path class="dr" d="M${AX-70} ${AY+AH+18} H ${AX+AW+70} M${AX-40} ${AY+AH+30} H ${AX+AW+40}" stroke="url(#gold)" stroke-width="1.6" fill="none"/>`;
+// 两侧扇形
+const fan=(cx,cy,dir)=>{let s='';for(let i=0;i<=8;i++){const a=(-90+dir*(10+i*10))*Math.PI/180;s+=`<line x1="${cx}" y1="${cy}" x2="${cx+110*Math.cos(a)}" y2="${cy+110*Math.sin(a)}" stroke="url(#gold)" stroke-width="1.1"/>`;}return `<g class="fan">${s}<circle cx="${cx}" cy="${cy}" r="7" fill="url(#gold)"/></g>`;};
+o+=fan(AX-28,AY+AH+18,-1)+fan(AX+AW+28,AY+AH+18,1);
+// 顶部钻石＋细线
+o+=`<g id="crest"><path d="M540 ${AY-46} l14 14 l-14 14 l-14 -14 z" fill="url(#gold)"/><path d="M380 ${AY-32} H 510 M570 ${AY-32} H 700" stroke="url(#gold)" stroke-width="1.2"/></g>`;
+o+=`<path id="sh1" d="${archD(0)}" fill="none" stroke="url(#sheen)" stroke-width="3.5"/>`;
+document.getElementById('orn').innerHTML=o;
+// —— 三枚拱形徽章：遗嘱、保险、信托（金线图标）
+const MX=[200,540,880],MY=716,MW=270,MH=400;
+const mArch=(cx,i=0)=>{const x0=cx-MW/2+i,x1=cx+MW/2-i,r=MW/2-i,y0=MY+r,y1=MY+MH-i;return `M${x0} ${y1} V ${y0} A ${r} ${r} 0 0 1 ${x1} ${y0} V ${y1} Z`;};
+const icon=[
+ (c,y)=>`<rect x="${c-62}" y="${y-70}" width="124" height="150" rx="6"/><path d="M${c-62} ${y-70} q -22 0 -22 -18 q 0 -18 22 -18 h 124 q 22 0 22 18 q 0 18 -22 18"/><path d="M${c-40} ${y-30} h80 M${c-40} ${y-6} h80 M${c-40} ${y+18} h50"/><circle cx="${c+30}" cy="${y+56}" r="20"/><path d="M${c+30} ${y+42} l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 z"/>`,
+ (c,y)=>`<path d="M${c-90} ${y-6} Q ${c-90} ${y-96} ${c} ${y-96} Q ${c+90} ${y-96} ${c+90} ${y-6} Q ${c+67} ${y-26} ${c+45} ${y-6} Q ${c+22} ${y-26} ${c} ${y-6} Q ${c-22} ${y-26} ${c-45} ${y-6} Q ${c-67} ${y-26} ${c-90} ${y-6} Z"/><path d="M${c} ${y-96} V ${y+70} q 0 22 -22 22 q -20 0 -20 -20"/><path d="M${c-45} ${y-6} Q ${c-40} ${y-70} ${c} ${y-96} M${c+45} ${y-6} Q ${c+40} ${y-70} ${c} ${y-96}"/>`,
+ (c,y)=>`<circle cx="${c}" cy="${y-50}" r="42"/><circle cx="${c}" cy="${y-50}" r="30"/>${[0,1,2,3].map(i=>{const a=i*Math.PI/2+Math.PI/4;return `<circle cx="${c+15*Math.cos(a)}" cy="${y-50+15*Math.sin(a)}" r="12"/>`}).join('')}<path d="M${c-8} ${y-8} V ${y+92} M${c+8} ${y-8} V ${y+92} M${c-8} ${y+92} H ${c+8}"/><path d="M${c+8} ${y+40} h30 v12 h-10 v10 h10 v14 h-30"/><path d="M${c-16} ${y-2} h32 M${c-16} ${y+8} h32"/>`];
+const ML=[['遗嘱','WILL','写明怎么分'],['保险','INSURANCE','指定受益人'],['信托','TRUST','按规则分配']];
+let m=`<defs>${GOLD}<linearGradient id="enam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A6A5E"/><stop offset=".55" stop-color="#174339"/><stop offset="1" stop-color="#0C2621"/></linearGradient>
+<radialGradient id="glz" cx=".5" cy=".18" r=".7"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>`;
+MX.forEach((c,i)=>{m+=`<g id="m${i}" class="mg"><path d="${mArch(c)}" fill="url(#enam)"/><path d="${mArch(c)}" fill="url(#glz)"/><path class="md" d="${mArch(c)}" fill="none" stroke="url(#gold)" stroke-width="2.4"/>
+<path d="M${c} ${MY - 16} l14 14 l-14 14 l-14 -14 z" fill="url(#gold)"/><circle cx="${c}" cy="${MY + MH - 40}" r="15" fill="url(#gold)"/><circle cx="${c}" cy="${MY + MH - 40}" r="8" fill="#174339"/><path class="md" d="${mArch(c,9)}" fill="none" stroke="url(#gold)" stroke-width="1"/>
+<g class="ic" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${icon[i](c,MY+205)}</g>
+<text x="${c}" y="${MY+MH+74}" class="ml" text-anchor="middle">${ML[i][0]}</text><text x="${c}" y="${MY+MH+112}" class="me" text-anchor="middle">${ML[i][1]}</text>
+<text x="${c}" y="${MY+MH+156}" class="ms" text-anchor="middle">${ML[i][2]}</text>${i===2?`<path id="hi" d="${mArch(c,-12)}" fill="none" stroke="#FF7A2F" stroke-width="2" opacity="0"/>`:''}</g>`;});
+
+document.getElementById('med').innerHTML=m;
+{let d=`<defs>${GOLD}<pattern id="scal" width="90" height="46" patternUnits="userSpaceOnUse"><path d="M0 46 A45 45 0 0 1 90 46 M22 46 A23 23 0 0 1 68 46 M-45 23 A45 45 0 0 1 45 23 M45 23 A45 45 0 0 1 135 23" fill="none" stroke="url(#gold)" stroke-width="1"/></pattern>
+<linearGradient id="fadeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity="1"/><stop offset=".8" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="fm"><rect x="40" y="600" width="1000" height="760" fill="url(#fadeV)"/></mask></defs>
+<g id="scr" opacity="0" mask="url(#fm)"><rect x="40" y="600" width="1000" height="760" fill="rgba(23,67,57,.35)"/><rect x="40" y="600" width="1000" height="760" fill="url(#scal)" opacity=".22"/></g>`;
+ document.getElementById('deco').innerHTML=d;}
+tl.fromTo('#scr',{opacity:0},{opacity:1,duration:1.2},6.0);
+// —— 尘埃（确定性）
+const r=rng(9);let ds='';const DS=[];for(let i=0;i<70;i++){const s=1.5+r()*4.5,x=r()*1080,y=r()*1920,b=r()<.3?2:0;ds+=`<div class="mo" id="d${i}" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${.15+r()*.5};filter:blur(${b}px)"></div>`;DS.push([i,40+r()*120,(r()-.5)*60]);}
+document.getElementById('dust').innerHTML=ds;
+DS.forEach(([i,dy,dx])=>tl.fromTo('#d'+i,{y:0,x:0},{y:-dy,x:dx,duration:15,ease:'none'},0));
+tl.fromTo('#h1',{x:0,y:0},{x:160,y:-60,duration:15,ease:'none'},0);tl.fromTo('#h2',{x:0},{x:-180,duration:15,ease:'none'},0);
+
+// —— 第一拍：片名＋拱窗（怀表）
+tl.fromTo('#kk',{opacity:0,y:-12},{opacity:1,y:0,duration:.8},.2);
+charsIn(tl,document.getElementById('tt'),.4,{stagger:.1,d:.9});
+tl.fromTo('#te',{opacity:0,scaleX:1.25},{opacity:1,scaleX:1,duration:1.4,ease:'power3.out'},1.0);
+document.querySelectorAll('#orn .dr').forEach((e,i)=>{prep(e);tl.to(e,{strokeDashoffset:0,duration:1.6,ease:'power2.inOut'},.6+i*.2);});
+tl.fromTo('#arch .win',{opacity:0},{opacity:1,duration:1.4},1.2);
+tl.fromTo('#orn .fan',{opacity:0,scale:.6,transformOrigin:'50% 100%'},{opacity:1,scale:1,duration:.9,ease:'power3.out',stagger:.15},1.8);
+tl.fromTo('#crest',{opacity:0,y:10},{opacity:1,y:0,duration:.8},1.6);
+
+tl.fromTo('#stage',{scale:1},{scale:1.05,duration:5,ease:'none'},0);
+// —— 转场：推进拱窗，穿过去
+tl.to('#stage',{scale:2.6,duration:1.1,ease:'power3.in'},5.0);
+tl.to(['#arch','#orn','#kk','#tt','#te'],{opacity:0,duration:.5},5.55);
+tl.set('#stage',{scale:1},6.1);
+// —— 第二拍：三枚徽章
+['#m0','#m1','#m2'].forEach((id,i)=>{const t=6.1+i*.55;
+ tl.fromTo(id,{opacity:0,y:40},{opacity:1,y:0,duration:.9,ease:'power3.out'},t);
+ document.querySelectorAll(id+' .md').forEach(e=>{prep(e);tl.to(e,{strokeDashoffset:0,duration:1.2,ease:'power2.inOut'},t);});
+ tl.fromTo(id+' .ic',{opacity:0,scale:.9,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.8,ease:'power3.out'},t+.5);});
+tl.fromTo('#med',{x:40},{x:-30,duration:8.9,ease:'none'},6.1);
+// —— 第三拍：聚焦信托（其余虚化）
+tl.to(['#m0','#m1'],{opacity:.32,filter:'blur(3px)',duration:.9,ease:'power2.inOut'},11.0);
+tl.fromTo('#hi',{opacity:0},{opacity:1,duration:.7},11.3);
+tl.fromTo('#m2',{scale:1,svgOrigin:"880 900"},{scale:1.05,svgOrigin:"880 900",duration:3.5,ease:'power1.out'},11.0);
+captions(tl,[[.7,4.95,'把财富交给下一代，常见有<em>三种工具</em>'],[6.3,8.6,'<em>遗嘱、保险、信托</em>'],[8.75,10.9,'分法不同，门槛也不同'],[11.2,14.85,'适合哪一种，要看<em>家庭和资产</em>的情况']]);
+tl.to({},{duration:15},0);
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+</script></body></html>
