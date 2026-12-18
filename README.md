@@ -8,7 +8,7 @@
 
 *上图是离线自检的画面：同一段示例内容，七套模板各一行，从左到右依次是片头 logo、栏目名、本课题目、定义段（实拍窗口按模板调色）、落版。中间的主物件是占位图，实际每支片按内容画。*
 
-> **许可**：只限非商业用途免费使用（个人学习、研究、自用等），许可证是 PolyForm Noncommercial 1.0.0，全文见 [LICENSE](LICENSE)。商业用途（包括为公司或客户制作视频）请先通过 GitHub Issues 联系作者取得授权。
+> **版权与许可**：版权归作者 BruceWHY007 所有。只限非商业用途免费使用（个人学习、研究、自用等），许可证是 PolyForm Noncommercial 1.0.0，全文见 [LICENSE](LICENSE)。商业用途（包括为公司或客户制作视频）请先通过 GitHub Issues 联系作者取得授权。
 
 ## 它做什么
 
@@ -106,7 +106,7 @@
 
 ## 第三方资源与许可
 
-- 代码：自 2026-12-18 起采用 PolyForm Noncommercial 1.0.0（见 LICENSE），只限非商业用途；商业用途请先联系作者取得授权。
+- 代码：版权归作者 BruceWHY007 所有，自 2026-12-18 起采用 PolyForm Noncommercial 1.0.0（见 LICENSE），只限非商业用途；商业用途请先联系作者取得授权。
 - 字体（随技能附带，许可证文件在字体旁边）：Noto Serif SC、Cormorant Garamond、Inter、IBM Plex Mono，均为 SIL Open Font License 1.1。
 - 阿里巴巴普惠体不随仓库分发，请到官网下载安装。
 - 纸纹、颗粒、音效：程序生成（`scripts/new_film.py`、`scripts/gen_sfx.py`），没有版权问题。
